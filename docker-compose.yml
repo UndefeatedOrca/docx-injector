@@ -1,0 +1,41 @@
+services:
+  docx-injector:
+    build: .
+    container_name: docx-injector
+    ports:
+      - "${PORT:-8877}:8877"
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=${FLASK_ENV:-production}
+      - SECRET_KEY=${SECRET_KEY:-change-this-secret-key-in-production}
+      - MAX_CONTENT_LENGTH=${MAX_CONTENT_LENGTH:-16777216}
+      - AUTH_USERNAME=${AUTH_USERNAME:-}
+      - AUTH_PASSWORD=${AUTH_PASSWORD:-}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - LOG_FILE=${LOG_FILE:-logs/app.log}
+      - LOG_MAX_BYTES=${LOG_MAX_BYTES:-5242880}
+      - LOG_BACKUP_COUNT=${LOG_BACKUP_COUNT:-3}
+    volumes:
+      - temp_files:/tmp
+      - ./logs:/app/logs
+    networks:
+      - docx_network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8877')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  temp_files:
+    driver: local
+
+networks:
+  docx_network:
+    driver: bridge
