@@ -477,47 +477,386 @@ HTML_TEMPLATE = """
         .collapsible-content.open {
             max-height: 2000px;
         }
+
+        :root {
+            --ink: #172033;
+            --muted: #647089;
+            --line: #dfe6f1;
+            --surface: #ffffff;
+            --surface-soft: #f6f8fc;
+            --brand: #5b5ce2;
+            --brand-dark: #4143b9;
+            --brand-soft: #eef0ff;
+            --success: #138a63;
+            --warning: #946200;
+            --shadow: 0 24px 70px rgba(28, 36, 72, .22);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 8% 8%, rgba(137, 150, 255, .42), transparent 28rem),
+                radial-gradient(circle at 92% 88%, rgba(194, 112, 240, .35), transparent 26rem),
+                #eef1ff;
+            padding: clamp(14px, 3vw, 42px);
+            line-height: 1.5;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(120deg, rgba(255,255,255,.18), transparent 40%);
+        }
+        .skip-link {
+            position: fixed;
+            left: 16px;
+            top: -60px;
+            z-index: 20;
+            background: var(--ink);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+        .skip-link:focus { top: 16px; }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.72);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            background: rgba(255,255,255,.88);
+            backdrop-filter: blur(18px);
+        }
+        .app-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 24px;
+            align-items: start;
+            padding: clamp(28px, 5vw, 56px);
+            color: white;
+            background: linear-gradient(135deg, #272b68 0%, #5152c9 58%, #7760dc 100%);
+        }
+        .brand-lockup { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            color: #292c72;
+            background: #fff;
+            font-weight: 800;
+            box-shadow: 0 8px 18px rgba(10, 14, 48, .2);
+        }
+        .eyebrow, .section-kicker {
+            margin: 0;
+            color: #aeb5ff;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+        .app-header h1 {
+            margin: 0;
+            color: white;
+            font-size: clamp(28px, 4vw, 46px);
+            line-height: 1.08;
+            letter-spacing: -.035em;
+        }
+        .subtitle {
+            max-width: 650px;
+            margin: 14px 0 0;
+            color: #d9dcff;
+            font-size: clamp(15px, 2vw, 18px);
+        }
+        .header-badge {
+            align-self: start;
+            padding: 8px 12px;
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 999px;
+            color: #e9eaff;
+            background: rgba(255,255,255,.1);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .main-content { padding: clamp(22px, 4vw, 48px); }
+        .section-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .section-heading h2 {
+            margin: 3px 0 0;
+            color: var(--ink);
+            font-size: 21px;
+            letter-spacing: -.02em;
+        }
+        .section-intro { margin: -7px 0 20px; color: var(--muted); font-size: 14px; }
+        .section-count {
+            flex: 0 0 auto;
+            padding: 6px 10px;
+            border-radius: 999px;
+            color: var(--brand-dark);
+            background: var(--brand-soft);
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .file-limit {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 13px 16px;
+            border: 1px solid #f0d38c;
+            border-radius: 12px;
+            color: var(--warning);
+            background: #fff9e9;
+            font-size: 13px;
+        }
+        .notice-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: white;
+            background: #d89b19;
+            font-weight: 800;
+        }
+        .supported-formats, .xml-parts-container {
+            margin-bottom: 28px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface-soft);
+        }
+        .supported-formats { padding: 22px; }
+        .supported-formats h3 { margin: 0; color: var(--ink); font-size: 21px; }
+        .format-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+        .format-app {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: var(--surface);
+            box-shadow: 0 4px 12px rgba(35, 43, 77, .04);
+        }
+        .format-app-title {
+            margin-bottom: 13px;
+            color: var(--ink);
+            font-size: 15px;
+        }
+        .app-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            margin-right: 4px;
+            border-radius: 8px;
+            color: var(--brand-dark);
+            background: var(--brand-soft);
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .format-list { display: grid; gap: 8px; list-style: none; }
+        .format-list li { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 12px; }
+        .format-list code { color: var(--brand-dark); font-size: 11px; font-weight: 800; }
+        .format-details { margin-top: 13px; color: var(--muted); font-size: 11px; }
+        .collapse-toggle {
+            display: inline-flex;
+            margin-top: 18px;
+            padding: 8px 11px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--brand-dark);
+            background: white;
+            font-weight: 700;
+        }
+        .collapse-toggle:hover { text-decoration: none; background: var(--brand-soft); }
+        .collapsible-content p { color: var(--muted) !important; }
+        .alert { border-radius: 12px; }
+        .form-group { margin-bottom: 28px; }
+        .form-section {
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--surface);
+        }
+        label { color: var(--ink); }
+        .file-drop {
+            position: relative;
+            display: grid;
+            place-items: center;
+            gap: 7px;
+            min-height: 172px;
+            padding: 24px;
+            border: 1.5px dashed #8e96ed;
+            border-radius: 14px;
+            color: var(--muted);
+            background: #fafaff;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color .2s, background .2s, transform .2s;
+        }
+        .file-drop:hover, .file-drop:focus-within, .file-drop.is-dragover {
+            border-color: var(--brand);
+            background: var(--brand-soft);
+            transform: translateY(-1px);
+        }
+        .file-drop input[type=file] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .drop-icon { color: var(--brand); font-size: 32px; font-weight: 800; }
+        .drop-title { color: var(--ink); font-size: 16px; font-weight: 800; }
+        .drop-copy { font-size: 13px; }
+        .file-name { color: var(--brand-dark); font-size: 13px; font-weight: 800; }
+        .hint { color: var(--muted); }
+        input[type=text], textarea, select {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--ink);
+            background: white;
+            box-shadow: 0 1px 2px rgba(28, 36, 72, .04);
+        }
+        input[type=text]:focus, textarea:focus, select:focus, button:focus-visible, .collapse-toggle:focus-visible {
+            outline: 3px solid rgba(91, 92, 226, .22);
+            outline-offset: 2px;
+            border-color: var(--brand);
+        }
+        textarea { min-height: 180px; line-height: 1.55; }
+        .xml-parts-container { padding: 14px; }
+        .xml-part { margin-bottom: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; }
+        .xml-part-number { color: var(--brand-dark); }
+        .add-xml-btn-container { margin-top: 14px; }
+        button {
+            min-height: 46px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+            box-shadow: 0 8px 16px rgba(65, 67, 185, .18);
+        }
+        button:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(65, 67, 185, .24); }
+        .btn-secondary { min-height: 40px; color: var(--brand-dark); background: var(--brand-soft); box-shadow: none; }
+        .btn-secondary:hover { color: var(--brand-dark); background: #e3e5ff; box-shadow: none; }
+        .btn-danger { min-height: 34px; padding: 7px 11px; color: #a52d42; background: #fff0f3; box-shadow: none; }
+        .btn-danger:hover { color: #8c2035; background: #ffe2e8; box-shadow: none; }
+        .actions { display: flex; align-items: center; gap: 14px; }
+        .submit-button { display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .submit-button:disabled { cursor: wait; opacity: .72; transform: none; }
+        .form-status { min-height: 20px; color: var(--muted); font-size: 13px; }
+        .existing-xml-section { padding: 22px; border: 1px solid #efd38c; border-radius: 16px; background: #fffaf0; }
+        .existing-xml-section h3 { margin: 0; color: var(--ink); font-size: 21px; }
+        .xml-item { border: 1px solid #f0dca9; border-radius: 10px; }
+        .xml-item-name { color: var(--warning); }
+        .xml-item-preview { max-height: 78px; color: var(--muted); }
+        .footer { margin-top: 36px; padding-top: 26px; border-top: 1px solid var(--line); }
+        .stats { gap: 0; justify-content: stretch; }
+        .stat { flex: 1; padding: 0 16px; border-right: 1px solid var(--line); }
+        .stat:first-child { padding-left: 0; }
+        .stat:last-child { padding-right: 0; border-right: 0; }
+        .stat-number { color: var(--brand-dark); font-size: 22px; }
+        .stat-label { color: var(--muted); letter-spacing: .08em; }
+        @media (max-width: 850px) {
+            .format-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .app-header { grid-template-columns: 1fr; }
+            .header-badge { justify-self: start; }
+        }
+        @media (max-width: 560px) {
+            body { padding: 0; }
+            .container { border-radius: 0; }
+            .main-content { padding: 18px; }
+            .app-header { padding: 30px 20px; }
+            .format-grid { grid-template-columns: 1fr; }
+            .form-section, .supported-formats, .existing-xml-section { padding: 16px; }
+            .section-heading { display: block; }
+            .section-count { display: inline-block; margin-top: 10px; }
+            .actions { display: block; }
+            .actions button { width: 100%; }
+            .stats { display: grid; grid-template-columns: repeat(3, 1fr); }
+            .stat { padding: 0 8px; }
+            .stat-number { font-size: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to the form</a>
     <div class="container">
-        <h1>🗂️ Microsoft Office XML Injector</h1>
-        <p class="subtitle">Embed custom XML data into Word, Excel, PowerPoint, and Visio documents</p>
-        
-        <div class="file-limit">
-            ⚠️ Maximum file size: {{ max_size_mb }}MB
+        <header class="app-header">
+            <div>
+                <div class="brand-lockup">
+                    <div class="brand-mark" aria-hidden="true">XML</div>
+                    <p class="eyebrow">Office Open XML utility</p>
+                </div>
+                <h1>Microsoft Office XML Injector</h1>
+                <p class="subtitle">Add custom XML data to Word, Excel, PowerPoint, and Visio files in a few steps.</p>
+            </div>
+            <div class="header-badge">Local &amp; private by default</div>
+        </header>
+
+        <main class="main-content" id="main-content">
+        <div class="file-limit" role="note" aria-label="Upload limit">
+            <span class="notice-icon" aria-hidden="true">!</span>
+            <span><strong>Upload limit:</strong> {{ max_size_mb }}MB per document.</span>
         </div>
         
-        <div id="existingXmlSection" class="existing-xml-section">
-            <h3>⚠️ Existing Custom XML Detected</h3>
+        <section id="existingXmlSection" class="existing-xml-section" aria-live="polite" aria-labelledby="existing-xml-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Document check</p>
+                    <h2 id="existing-xml-heading">Existing custom XML detected</h2>
+                </div>
+                <span class="section-count">Review before adding</span>
+            </div>
+            <p class="section-intro">This document already contains custom XML parts. New parts will be added alongside them.</p>
             <div id="existingXmlList"></div>
-        </div>
+        </section>
         
-        <div class="supported-formats">
-            <h3>📋 Supported File Formats</h3>
+        <section class="supported-formats" aria-labelledby="formats-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Works with</p>
+                    <h2 id="formats-heading">Supported file formats</h2>
+                </div>
+                <span class="section-count">{{ format_count }} formats</span>
+            </div>
             <div class="format-grid">
                 {% for app, formats in formats_by_app.items() %}
                 <div class="format-app">
                     <div class="format-app-title">
-                        {{ formats[0].icon }} {{ app }}
+                        <span class="app-icon" aria-hidden="true">{{ app[0] }}</span>{{ app }}
                     </div>
-                    <select class="format-select" disabled>
+                    <ul class="format-list">
                         {% for fmt in formats %}
-                        <option>{{ fmt.ext }} - {{ fmt.name }}</option>
+                        <li><code>{{ fmt.ext }}</code><span>{{ fmt.name }}</span></li>
                         {% endfor %}
-                    </select>
+                    </ul>
                     <div class="format-details">{{ formats|length }} format(s)</div>
                 </div>
                 {% endfor %}
             </div>
-            <div class="collapse-toggle" onclick="toggleFormats()">▼ Show all supported extensions</div>
+            <button type="button" class="collapse-toggle" id="formatsToggle" aria-expanded="false" aria-controls="formatsList" onclick="toggleFormats()">Show all supported extensions</button>
             <div class="collapsible-content" id="formatsList">
-                <p style="margin-top: 15px; font-size: 12px; color: #666;">
+                <p style="margin-top: 15px; font-size: 12px;">
                     <strong>All supported extensions:</strong><br>
                     {{ all_extensions }}
                 </p>
             </div>
-        </div>
+        </section>
         
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
@@ -528,38 +867,59 @@ HTML_TEMPLATE = """
         {% endwith %}
         
         <form method="POST" enctype="multipart/form-data" id="uploadForm">
-            <div class="form-group">
-                <label for="file">Upload Office Document</label>
-                <input type="file" id="file" name="file" accept="{{ accepted_extensions }}" required onchange="checkExistingXml(this.files[0])">
-                <p class="hint">Accepts: Word, Excel, PowerPoint, Visio ({{ format_count }} formats)</p>
-            </div>
+            <section class="form-section form-group" aria-labelledby="upload-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">Step 1</p>
+                        <h2 id="upload-heading">Choose an Office document</h2>
+                    </div>
+                </div>
+                <label class="file-drop" for="file" id="fileDrop">
+                    <input type="file" id="file" name="file" accept="{{ accepted_extensions }}" required onchange="handleFileSelected(this)">
+                    <span class="drop-icon" aria-hidden="true">↑</span>
+                    <span class="drop-title">Drop a file here or browse</span>
+                    <span class="drop-copy">Word, Excel, PowerPoint, or Visio · {{ format_count }} formats</span>
+                    <span class="file-name" id="fileName">No file selected</span>
+                </label>
+                <p class="hint" id="fileHint">Your original file stays unchanged. A new processed copy will be downloaded.</p>
+            </section>
             
-            <div class="form-group">
-                <label>Custom XML Parts to Add</label>
+            <section class="form-section form-group" aria-labelledby="xml-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-kicker">Step 2</p>
+                        <h2 id="xml-heading">Define custom XML parts</h2>
+                    </div>
+                    <span class="section-count">One or more</span>
+                </div>
+                <p class="section-intro">Give each part an optional name, then add the XML content you want embedded.</p>
                 <div class="xml-parts-container" id="xmlPartsContainer">
                     <div class="xml-part" data-part-index="0">
                         <div class="xml-part-header">
                             <span class="xml-part-number">XML Part #1</span>
                         </div>
-                        <div style="margin-bottom: 10px;">
+                        <div style="margin-bottom: 18px;">
                             <label for="part_name_0" style="margin-bottom: 4px;">Part Name (optional)</label>
                             <input type="text" id="part_name_0" name="part_name_0" placeholder="e.g., metadata, config, custom_data">
                             <p class="hint">If empty, will be named "item1.xml", "item2.xml", etc.</p>
                         </div>
                         <div>
                             <label for="part_content_0">Content</label>
-                            <textarea id="part_content_0" name="part_content_0" placeholder="Enter XML content..." required>Your custom content here</textarea>
+                            <textarea id="part_content_0" name="part_content_0" placeholder="Enter XML content..." required></textarea>
                         </div>
                     </div>
                 </div>
                 <div class="add-xml-btn-container">
                     <button type="button" class="btn-secondary" onclick="addXmlPart()">
-                        ➕ Add Another XML Part
+                        + Add Another XML Part
                     </button>
                 </div>
-            </div>
+            </section>
             
-            <button type="submit">🔧 Process Document</button>
+            <div class="actions">
+                <button type="submit" class="submit-button" id="submitButton"><span aria-hidden="true">→</span><span class="button-label">Process document</span></button>
+                <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+            </div>
         </form>
         
         <div class="footer">
@@ -577,8 +937,9 @@ HTML_TEMPLATE = """
                     <div class="stat-label">Port</div>
                 </div>
             </div>
-            <p style="margin-top: 15px;">For research and testing purposes</p>
+            <p style="margin-top: 15px;">Runs locally or on your own Docker host.</p>
         </div>
+        </main>
     </div>
 
     <script>
@@ -595,7 +956,7 @@ HTML_TEMPLATE = """
                     <span class="xml-part-number">XML Part #${partCounter + 1}</span>
                     <button type="button" class="btn-danger" onclick="removeXmlPart(this)">✕ Remove</button>
                 </div>
-                <div style="margin-bottom: 10px;">
+                <div style="margin-bottom: 18px;">
                     <label for="part_name_${partCounter}">Part Name (optional)</label>
                     <input type="text" id="part_name_${partCounter}" name="part_name_${partCounter}" placeholder="e.g., metadata, config, custom_data">
                     <p class="hint">If empty, will be auto-numbered</p>
@@ -628,16 +989,67 @@ HTML_TEMPLATE = """
 
         function toggleFormats() {
             const content = document.getElementById('formatsList');
-            const toggle = document.querySelector('.collapse-toggle');
-            
-            if (content.classList.contains('open')) {
-                content.classList.remove('open');
-                toggle.textContent = '▼ Show all supported extensions';
-            } else {
-                content.classList.add('open');
-                toggle.textContent = '▲ Hide extensions';
-            }
+            const toggle = document.getElementById('formatsToggle');
+            const isOpen = content.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            toggle.textContent = isOpen ? 'Hide supported extensions' : 'Show all supported extensions';
         }
+
+        function escapeHtml(value) {
+            const element = document.createElement('div');
+            element.textContent = value || '';
+            return element.innerHTML;
+        }
+
+        function handleFileSelected(input) {
+            const fileName = document.getElementById('fileName');
+            const fileDrop = document.getElementById('fileDrop');
+            const file = input.files[0];
+
+            fileName.textContent = file ? file.name : 'No file selected';
+            fileDrop.classList.toggle('has-file', Boolean(file));
+            checkExistingXml(file);
+        }
+
+        function setupFileDrop() {
+            const drop = document.getElementById('fileDrop');
+            const input = document.getElementById('file');
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                drop.addEventListener(eventName, event => {
+                    event.preventDefault();
+                    drop.classList.add('is-dragover');
+                });
+            });
+            ['dragleave', 'drop'].forEach(eventName => {
+                drop.addEventListener(eventName, event => {
+                    event.preventDefault();
+                    drop.classList.remove('is-dragover');
+                });
+            });
+            drop.addEventListener('drop', event => {
+                const files = event.dataTransfer.files;
+                if (!files.length) return;
+                input.files = files;
+                handleFileSelected(input);
+            });
+        }
+
+        function setupFormStatus() {
+            const form = document.getElementById('uploadForm');
+            const button = document.getElementById('submitButton');
+            const label = button.querySelector('.button-label');
+            const status = document.getElementById('formStatus');
+
+            form.addEventListener('submit', () => {
+                button.disabled = true;
+                label.textContent = 'Processing document…';
+                status.textContent = 'Checking the document and preparing your download.';
+            });
+        }
+
+        setupFileDrop();
+        setupFormStatus();
 
         async function checkExistingXml(file) {
             if (!file) return;
@@ -664,8 +1076,8 @@ HTML_TEMPLATE = """
                         const div = document.createElement('div');
                         div.className = 'xml-item';
                         div.innerHTML = `
-                            <div class="xml-item-name">📄 ${item.name}</div>
-                            <div class="xml-item-preview">${item.preview}</div>
+                            <div class="xml-item-name">${escapeHtml(item.name)}</div>
+                            <div class="xml-item-preview">${escapeHtml(item.preview)}</div>
                         `;
                         list.appendChild(div);
                     });
@@ -673,7 +1085,7 @@ HTML_TEMPLATE = """
                     section.classList.remove('has-xml');
                 }
             } catch (error) {
-                console.error('Error checking XML:', error);
+                section.classList.remove('has-xml');
             }
         }
     </script>
